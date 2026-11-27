@@ -11,8 +11,7 @@ if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
 def ksReady = ksProps.getProperty("storeFile")?.trim()
 
 android {
-    compileSdk 36
-    buildToolsVersion "34.0.0"
+    compileSdk 37
     namespace 'io.github.juwanhwang.autoqqpet'
 
     signingConfigs {

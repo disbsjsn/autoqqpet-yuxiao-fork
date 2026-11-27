@@ -24,12 +24,13 @@ jobs:
         with:
           packages: "platform-tools"
       - uses: gradle/actions/setup-gradle@v4
-      - name: SDK packages (fork 版 compileSdk 36；37 名称随版本变化，按可用的取)
+      - name: SDK packages (fork 版 compileSdk 37；名称随版本变化，按可用的取)
         run: |
           yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-36" "build-tools;36.0.0" || sdkmanager "platforms;android-36" || true
+          sdkmanager "platforms;android-37" "build-tools;37.0.0" || sdkmanager "platforms;android-37" || true
           P=$(sdkmanager --list 2>/dev/null | grep -oE "platforms;android-37[^ ]*" | sort -u | head -1)
           [ -n "$P" ] && sdkmanager "$P" || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" || true
       - name: EULA in sync
         run: python3 tools/sync_eula.py --check
       - name: Unit tests
